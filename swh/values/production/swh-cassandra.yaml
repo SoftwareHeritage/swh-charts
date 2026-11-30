@@ -413,6 +413,15 @@ web:
           configurationRef: postgresqlSyncMaskingProxyMailmapsConfiguration
           priorityClassName: frontend-rpc-workload
           pgService: true
+        coverage:
+          enabled: true
+          command:
+            - "generate_coverage_data"
+            - "--settings=swh.web.settings.production"
+          # Every 8 hours, 15 minutes after the round hour
+          cron: "15 */4 * * *"
+          concurrencyPolicy: Forbid
+          priorityClassName: frontend-rpc-workload
       hosts:
         - archive.softwareheritage.org
         - base.softwareheritage.org
