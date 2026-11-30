@@ -1025,6 +1025,15 @@ web:
           configurationRef: postgresqlSyncMaskingProxyMailmapsConfiguration
           pgService: true
           priorityClassName: frontend-rpc-workload
+        coverage:
+          enabled: true
+          command:
+            - "generate_coverage_data"
+            - "--settings=swh.web.settings.production"
+          # Every 8 hours, 30 minutes after the round hour
+          cron: "30 */8 * * *"
+          concurrencyPolicy: Forbid
+          priorityClassName: frontend-rpc-workload
       ingress:
         enabled: true
         secretName: swh-web-crt
