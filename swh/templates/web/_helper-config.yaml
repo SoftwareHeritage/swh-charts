@@ -127,7 +127,7 @@ data:
                                              "Values" .Values) | nindent 4 }}
     {{ end }}
     {{- if .configuration.djangoAppsRef }}
-    {{- $djangoApps := get .Values .configuration.djangoAppsRef -}}
+    {{- $djangoApps := get .Values .configuration.djangoAppsRef }}
     swh_extra_django_apps:
       {{- toYaml $djangoApps | nindent 4 }}
     {{- end }}

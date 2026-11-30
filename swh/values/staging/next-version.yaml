@@ -787,6 +787,25 @@ cornerRibbon:
   show_corner_ribbon: "true"
   corner_ribbon_text: "StagingNextVersion"
 
+webDjangoApps:
+  - swh.web.add_forge_now
+  - swh.web.archive_coverage
+  - swh.web.badges
+  - swh.web.banners
+  - swh.web.deposit
+  - swh.web.inbound_email
+  - swh.web.jslicenses
+  - swh.web.mailmap
+  - swh.web.metrics
+  - swh.web.save_code_now
+  - swh.web.save_origin_webhooks
+  - swh.web.vault
+  - swh.web.provenance
+  - swh.web.save_bulk
+  - swh.web.alter
+  - swh.web.admin
+  - swh.web.vulns
+
 web:
   enabled: true
   deployments:
@@ -812,6 +831,7 @@ web:
       graphConfigurationRef: webGraphConfiguration
       vulnsConfigurationRef: vulnsConfiguration
       cornerRibbonRef: cornerRibbon
+      djangoAppsRef: webDjangoApps
       extraConfig:
         activate_citations_ui: true
       migrations:
@@ -823,6 +843,14 @@ web:
           enabled: false
         syncMaskingMailmaps:
           enabled: false
+        coverage:
+          enabled: true
+          command:
+            - "generate_coverage_data"
+            - "--settings=swh.web.settings.production"
+          cron: "* */12 * * *"
+          concurrencyPolicy: Forbid
+          priorityClassName: frontend-rpc-workload
       ingress:
         enabled: true
         whitelistSourceRangeRef: stagingNetworkRanges
