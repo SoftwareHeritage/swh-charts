@@ -59,6 +59,8 @@ pgbouncer:
   userlist:
     enabled: true
     secret: pgbouncer-userlist-secret
+  metrics:
+    enabled: true
   databases:
     test-db:
       host: test-db-rw
