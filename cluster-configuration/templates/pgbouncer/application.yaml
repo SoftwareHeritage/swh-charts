@@ -40,8 +40,11 @@ spec:
         service:
           {{- toYaml $service | nindent 10 }}
         {{- end }}
+        {{- if $metrics.enabled }}
+        pgbouncer:
+          stats_users: postgres
         metrics:
-          enabled: {{ $metrics.enabled | default "false" }}
+          enabled: true
           extraEnv:
             - name: PGBOUNCER_PORT
               value: "6432"
@@ -64,6 +67,12 @@ spec:
             repository: prometheuscommunity/pgbouncer-exporter
             tag: v0.12.1
             pullPolicy: IfNotPresent
+        {{- else }}
+        metrics:
+          # Enabled by default by upstream, if we don't want it, we must disable it
+          # Plus the default image is not reachable (hosted in the cern itself)
+          enabled: false
+        {{- end }}
   destination:
     server: {{ .Values.clusterUrl }}
     namespace: {{ .Values.pgbouncer.namespace | quote }}
