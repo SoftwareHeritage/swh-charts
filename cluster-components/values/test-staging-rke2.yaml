@@ -107,7 +107,7 @@ clusterPgStagingDb1:
       port: "5433"
 
 cloudnativePg:
-  enabled: false
+  enabled: true
   testing: true
   grantGuestAccess: true
   namespace: cnpg
@@ -133,7 +133,7 @@ cloudnativePg:
   # Exists as many cluster as we want
   deployments:
     test-db:
-      enabled: false
+      enabled: true
       instances: 1
       database:
         name: test-db
