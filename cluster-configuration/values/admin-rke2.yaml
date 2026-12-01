@@ -84,7 +84,7 @@ netbox:
           - netbox.internal.admin.swh.network
           - inventory.internal.admin.swh.network
     email:
-      server: smtp.inria.fr
+      server: pergamon.internal.softwareheritage.org
       port: 25
       username: ''
       from: inventory@softwareheritage.org

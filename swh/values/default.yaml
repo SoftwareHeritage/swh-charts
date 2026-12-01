@@ -324,7 +324,7 @@ vault:
     secretKeyName: sentry-dsn
   extraConfig:
     smtp:
-      host: smtp.inria.fr
+      host: pergamon.internal.softwareheritage.org
       port: 25
   affinity:
     nodeAffinity:
@@ -694,7 +694,7 @@ datasetsGenerator:
 webAlter:
   email_setup:
     backend: "django.core.mail.backends.smtp.EmailBackend"
-    host: smtp.inria.fr
+    host: pergamon.internal.softwareheritage.org
     port: 25
     default_from_email: "no-reply@softwareheritage.org"
   alter_settings:
