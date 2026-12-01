@@ -4,7 +4,7 @@
 {{- $databases := $.Values.pgbouncer.databases -}}
 {{- $service := $.Values.pgbouncer.service -}}
 {{- $servicePort := $.Values.pgbouncer.servicePort -}}
-{{- $pgbouncerExporter := $.Values.pgbouncer.pgbouncerExporter -}}
+{{- $metrics := $.Values.pgbouncer.metrics -}}
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
@@ -40,9 +40,18 @@ spec:
         service:
           {{- toYaml $service | nindent 10 }}
         {{- end }}
-        {{- if $pgbouncerExporter }}
-        pgbouncerExporter:
-          {{- toYaml $pgbouncerExporter | nindent 10 }}
+        {{- if $metrics.enabled }}
+        metrics:
+          enabled: true
+          extraEnv:
+            - name: PGBOUNCER_PORT
+              value: "6432"
+          serviceMonitor:
+            enabled: true
+          image:
+            repository: prometheuscommunity/pgbouncer-exporter
+            tag: v0.12.1
+            pullPolicy: IfNotPresent
         {{- end }}
   destination:
     server: {{ .Values.clusterUrl }}

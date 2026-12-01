@@ -165,7 +165,7 @@ cloudnativePg:
 pgbouncer:
   enabled: false
   # No release, we target the current master's HEAD commit to still pin it
-  version: 609cce7f5a8b27533a994a6b7c19b569bada41dc
+  version: 0.0.7
   # Override to use this port instead of the default 6432
   servicePort: 5432
   namespace: cnpg
@@ -185,10 +185,8 @@ pgbouncer:
     annotations:
       # Allow metallb to set the external IP to the load-balancer
       metallb.universe.tf/allow-shared-ip: clusterIP
-  pgbouncerExporter:
+  metrics:
     enabled: false
-    image:
-      repository: prometheuscommunity/pgbouncer-exporter
   # prune: true
   # selfHeal: true
 
