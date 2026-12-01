@@ -40,9 +40,8 @@ spec:
         service:
           {{- toYaml $service | nindent 10 }}
         {{- end }}
-        {{- if $metrics.enabled }}
         metrics:
-          enabled: true
+          enabled: {{ $metrics.enabled | default "false" }}
           extraEnv:
             - name: PGBOUNCER_PORT
               value: "6432"
@@ -52,7 +51,6 @@ spec:
             repository: prometheuscommunity/pgbouncer-exporter
             tag: v0.12.1
             pullPolicy: IfNotPresent
-        {{- end }}
   destination:
     server: {{ .Values.clusterUrl }}
     namespace: {{ .Values.pgbouncer.namespace | quote }}
