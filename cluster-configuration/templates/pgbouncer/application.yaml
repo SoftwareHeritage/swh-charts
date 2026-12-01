@@ -45,6 +45,19 @@ spec:
           extraEnv:
             - name: PGBOUNCER_PORT
               value: "6432"
+          extraEnvFrom:
+           - name: PGBOUNCER_USER
+             valueFrom:
+               secretKeyRef:
+                 name: swh-postgresql-postgres-secret
+                 key: username
+                 optional: false
+           - name: PGBOUNCER_PWD
+             valueFrom:
+               secretKeyRef:
+                 name: swh-postgresql-postgres-secret
+                 key: password
+                 optional: false
           serviceMonitor:
             enabled: true
           image:
