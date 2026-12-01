@@ -164,8 +164,8 @@ cloudnativePg:
 
 pgbouncer:
   enabled: false
-  # No release, we target the current master's HEAD commit to still pin it
-  version: 0.0.7
+  # The upstream chart releases without tag, so use commit instead
+  version: 5cc721b78a10b845806887fd0e939190a1212902
   # Override to use this port instead of the default 6432
   servicePort: 5432
   namespace: cnpg
