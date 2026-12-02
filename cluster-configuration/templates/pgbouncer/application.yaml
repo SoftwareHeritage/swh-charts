@@ -44,6 +44,12 @@ spec:
         {{- if $metrics.enabled }}
         pgbouncer:
           stats_users: postgres
+          # Disable when debugging is done
+          log_connections: 0
+          log_disconnections: 0
+          log_pooler_errors: 1
+          log_stats: 0
+          verbose: 0
         metrics:
           enabled: true
           extraEnv:
