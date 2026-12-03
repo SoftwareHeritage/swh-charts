@@ -127,6 +127,11 @@ pgbouncer:
       port: 5432
       dbname: swh-web
       auth_user: postgres
+    swh-web-next-version:
+      host: next-version-db-swh-web-rw.cnpg-next-version
+      port: 5432
+      dbname: swh-web
+      auth_user: postgres
 
 vaultSecretsOperator:
   enabled: true
