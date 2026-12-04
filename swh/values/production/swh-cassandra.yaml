@@ -2115,7 +2115,7 @@ loaders:
       autoScaling:
         maxReplicaCount: 4
     bioconductor:
-      enabled: true
+      enabled: false
       tmpEphemeralStorage:
         emptyDir:
           medium: Memory
