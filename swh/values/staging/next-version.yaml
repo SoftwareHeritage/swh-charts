@@ -1799,7 +1799,7 @@ coarNotify:
     enabled: false
 
 staticWebsites:
-  enabled: true
+  enabled: false
   deployments:
     dataportal:
       enabled: true

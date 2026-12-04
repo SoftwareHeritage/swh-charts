@@ -3168,7 +3168,7 @@ datasetsGenerator:
                 claimName: graph-sensitive-20251107-generated-persistent-pvc
 
 staticWebsites:
-  enabled: true
+  enabled: false
   deployments:
     dataportal:
       enabled: true
