@@ -116,6 +116,22 @@ cassandra:
   namespace: k8ssandra-operator
   # version 1.30.0 has a template bug which prevents validating webhooks of cass-operator to run
   version: 1.29.0
+  # NAME                          CHART   APP VERSION
+  # k8ssandra/k8ssandra-operator  1.34.0  1.34.0
+  # k8ssandra/k8ssandra-operator  1.33.0  1.33.0
+  # k8ssandra/k8ssandra-operator  1.32.6  1.32.6
+  # k8ssandra/k8ssandra-operator  1.32.5  1.32.5
+  # k8ssandra/k8ssandra-operator  1.32.4  1.32.4
+  # k8ssandra/k8ssandra-operator  1.32.3  1.32.3
+  # k8ssandra/k8ssandra-operator  1.32.2  1.32.2
+  # k8ssandra/k8ssandra-operator  1.32.1  1.32.1
+  # k8ssandra/k8ssandra-operator  1.32.0  1.32.0
+  # k8ssandra/k8ssandra-operator  1.31.0  1.31.0
+  # k8ssandra/k8ssandra-operator  1.30.2  1.30.2
+  # k8ssandra/k8ssandra-operator  1.30.1  1.30.1
+  # k8ssandra/k8ssandra-operator  1.30.0  1.30.0
+  # k8ssandra/k8ssandra-operator  1.29.1  1.29.1
+  # k8ssandra/k8ssandra-operator  1.29.0* 1.29.0
 
 elasticsearch:
   enabled: false
