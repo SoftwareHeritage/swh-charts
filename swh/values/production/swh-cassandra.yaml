@@ -3172,7 +3172,7 @@ datasetsGenerator:
                 claimName: comp-graph-dataset-gen-sensitive-20251217-persistent-local-pvc
 
 staticWebsites:
-  enabled: true
+  enabled: false
   deployments:
     dataportal:
       enabled: true
