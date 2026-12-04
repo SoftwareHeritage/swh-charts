@@ -706,17 +706,6 @@ webAlter:
 # another folder (/srv/dataset-sensitive/YYYY-MM-DD)
 graphDirectoryPath: /srv/dataset
 
-staticWebsites:
-  affinity:
-    nodeAffinity:
-      requiredDuringSchedulingIgnoredDuringExecution:
-        nodeSelectorTerms:
-        - matchExpressions:
-          - key: "swh/static-websites"
-            operator: In
-            values:
-            - "true"
-
 vulnsGrpc:
   sentry:
     enabled: true
