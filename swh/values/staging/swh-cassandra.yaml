@@ -157,7 +157,7 @@ scrubberObjstorageJournalClientConfiguration:
       secretKeyName: BROKER_USER_PASSWORD
 
 loaders:
-  enabled: true
+  enabled: false
   storageConfigurationRef: rpcRWStorageConfiguration
   celeryConfigurationRef: consumerCeleryConfiguration
   deployments:
@@ -679,7 +679,7 @@ loaders:
           sizeLimit: 15Gi
 
 loaderMetadata:
-  enabled: true
+  enabled: false
   storageConfigurationRef: rpcRWStorageConfiguration
   schedulerConfigurationRef: remoteSchedulerConfiguration
   journalClientConfigurationRef: authenticatedJournalClientConfiguration
@@ -1798,7 +1798,7 @@ counters:
             - 192.168.101.0/24
 
 listers:
-  enabled: true
+  enabled: false
   storageConfigurationRef: remoteROStorageConfiguration
   schedulerConfigurationRef: remoteSchedulerConfiguration
   celeryConfigurationRef: consumerCeleryConfiguration
