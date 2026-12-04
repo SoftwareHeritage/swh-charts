@@ -950,6 +950,7 @@ cassandra:
       namespace: swh-cassandra-next-version
       annotations:
         # To trigger a restart at upgrade time
+        # https://docs.k8ssandra.io/install/upgrade/
         k8ssandra.io/autoupdate-spec: "always"
       jvmOptions:
         heapSize: 1G
