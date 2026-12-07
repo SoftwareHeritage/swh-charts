@@ -2637,7 +2637,7 @@ objstorageReplayer:
   deployments:
     winery:
       enabled: true
-      destinationObjstorageConfigurationRef: rwObjstorageWineryConfiguration
+      destinationObjstorageConfigurationRef: rwObjstorageWineryNoRetriesConfiguration
       sourceObjstorageConfigurationRef: roObjstorageForWineryReplayerConfiguration
       replicas: 48
       fetchConcurrency: 4

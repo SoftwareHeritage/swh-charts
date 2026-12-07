@@ -598,7 +598,11 @@ rwObjstorageWineryConfiguration:
   configurationRef: wineryObjstorageRWConfiguration
   secrets: *winery-objstorage-secrets-rw
 
-wineryObjstorageRWConfiguration: &winery-objstorage-conf-rw
+rwObjstorageWineryNoRetriesConfiguration:
+  configurationRef: wineryObjstorageNoRetriesRWConfiguration
+  secrets: *winery-objstorage-secrets-rw
+
+wineryObjstorageNoRetriesRWConfiguration: &winery-objstorage-no-retries-conf-rw
   cls: remote
   name: winery
   url: https://winery-read-write.cea.swh.network
@@ -606,6 +610,9 @@ wineryObjstorageRWConfiguration: &winery-objstorage-conf-rw
     auth:
     - ${WINERY_RW_USERNAME}
     - ${WINERY_RW_PASSWORD}
+
+wineryObjstorageRWConfiguration: &winery-objstorage-conf-rw
+  <<: *winery-objstorage-no-retries-conf-rw
   enable_requests_retry: true
 
 s3RWObjectstorageConfiguration: &s3-rw-configuration
