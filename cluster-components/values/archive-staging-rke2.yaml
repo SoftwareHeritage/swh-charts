@@ -946,6 +946,7 @@ cassandra:
           storage: 5Gi
 
   deployments:
+    # next-version instance
     cassandra-cluster:
       namespace: swh-cassandra-next-version
       annotations:
@@ -957,8 +958,20 @@ cassandra:
       datacenters:
         - name: next-version
           replicas: 3
-      reaper:
-        enabled: false
+    # staging instance
+    cassandra:
+      namespace: k8ssandra-operator
+      annotations:
+        # To trigger a restart at upgrade time
+        # https://docs.k8ssandra.io/install/upgrade/
+        k8ssandra.io/autoupdate-spec: "always"
+      jvmOptions:
+        heapSize: 1G
+      datacenters:
+        - name: staging
+          replicas: 1
+      externalDatacenters:
+        - next-version
 
 kafka:
   enabled: true
