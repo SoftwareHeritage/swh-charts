@@ -970,6 +970,9 @@ cassandra:
         k8ssandra.io/autoupdate-spec: "always"
       jvmOptions:
         heapSize: 1G
+      additionalSeeds:
+        - 10.42.122.42
+        - 10.42.212.194
       datacenters:
         - name: staging
           replicas: 1
