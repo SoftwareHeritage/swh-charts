@@ -6,6 +6,7 @@
 {{- $reaper := $clusterConfig.reaper | default $.Values.cassandra.reaper | default (dict "enabled" false) -}}
 {{- $nodeAffinityLabels := $clusterConfig.nodeAffinityLabels | default $.Values.cassandra.nodeAffinityLabels -}}
 {{- $externalDatacenters := $clusterConfig.externalDatacenters | default $.Values.cassandra.externalDatacenters | default dict -}}
+{{- $additionalSeeds := $clusterConfig.additionalSeeds | default $.Values.cassandra.additionalSeeds | default dict -}}
 ---
 apiVersion: k8ssandra.io/v1alpha1
 kind: K8ssandraCluster
@@ -40,7 +41,10 @@ spec:
     storageConfig:
     {{- toYaml $storageConfig | nindent 6 }}
     {{ end }}
-
+    {{- if $additionalSeeds }}
+    additionalSeeds:
+      {{- toYaml $additionalSeeds | nindent 6 }}
+    {{- end }}
     datacenters:
     {{- range $dataCenterConfig := $clusterConfig.datacenters }}
       - metadata:
