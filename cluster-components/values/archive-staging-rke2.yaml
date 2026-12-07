@@ -956,7 +956,7 @@ cassandra:
         heapSize: 1G
       datacenters:
         - name: next-version
-          replicas: 2
+          replicas: 3
       reaper:
         enabled: false
 
