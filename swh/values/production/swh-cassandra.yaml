@@ -2636,14 +2636,13 @@ objstorageReplayer:
   extraCliLogLevel: "--log-level azure.core.pipeline.policies.http_logging_policy:WARNING"
   deployments:
     winery:
-      enabled: false
+      enabled: true
       destinationObjstorageConfigurationRef: rwObjstorageWineryConfiguration
       sourceObjstorageConfigurationRef: roObjstorageForWineryReplayerConfiguration
       replicas: 48
       fetchConcurrency: 4
       staticConsumerGroup: true
-      checkDestination: "false"
-      restartOnStallSeconds: 300
+      checkDestination: "true"
       journalClientOverrides:
         group_id: swh-archive-prod-winery-content-replayer-check
         auto_offset_reset: earliest
@@ -2653,7 +2652,7 @@ objstorageReplayer:
         port: 6379
         db: 1
     s3:
-      enabled: true
+      enabled: false
       destinationObjstorageConfigurationRef: s3RWObjectstorageConfigurationWithSecrets
       sourceObjstorageConfigurationRef: roObjstorageForS3ReplayerConfiguration
       replicas: null  # handled by keda autoscaling
