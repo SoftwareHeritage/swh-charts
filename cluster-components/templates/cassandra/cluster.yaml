@@ -5,6 +5,7 @@
 {{- $annotations := $clusterConfig.annotations | default $.Values.cassandra.annotations | default dict -}}
 {{- $reaper := $clusterConfig.reaper | default $.Values.cassandra.reaper | default (dict "enabled" false) -}}
 {{- $nodeAffinityLabels := $clusterConfig.nodeAffinityLabels | default $.Values.cassandra.nodeAffinityLabels -}}
+{{- $externalDatacenters := $clusterConfig.externalDatacenters | default $.Values.cassandra.externalDatacenters | default dict -}}
 ---
 apiVersion: k8ssandra.io/v1alpha1
 kind: K8ssandraCluster
@@ -55,5 +56,9 @@ spec:
               {{- toYaml $nodeAffinityLabels | nindent 14 }}
         {{- end }}
     {{ end }}
+    {{- if $externalDatacenters }}
+    externalDatacenters:
+      {{- toYaml $externalDatacenters | nindent 6 }}
+    {{- end }}
 {{ end }}
 {{ end }}
