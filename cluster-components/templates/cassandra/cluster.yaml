@@ -1,5 +1,6 @@
 {{ if .Values.cassandra.enabled -}}
-{{- range $clusterName, $clusterConfig := .Values.cassandra.deployments -}}
+{{- range $defaultClusterName, $clusterConfig := .Values.cassandra.deployments -}}
+{{- $clusterName := $clusterConfig.clusterName | default $defaultClusterName -}}
 {{- $storageConfig := $clusterConfig.storageConfig | default $.Values.cassandra.storageConfig -}}
 {{- $jvmOptions := $clusterConfig.jvmOptions | default $.Values.cassandra.jvmOptions -}}
 {{- $annotations := $clusterConfig.annotations | default $.Values.cassandra.annotations | default dict -}}

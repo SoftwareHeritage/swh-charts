@@ -959,7 +959,10 @@ cassandra:
         - name: next-version
           replicas: 3
     # staging instance
-    cassandra:
+    staging:
+      # Connect with the cassandra-cluster (one instance above to copy data
+      # over to this one)
+      clusterName: cassandra-cluster
       namespace: k8ssandra-operator
       annotations:
         # To trigger a restart at upgrade time
