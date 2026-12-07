@@ -1423,3 +1423,4 @@ renovate:
   repositories:
     - swh/infra/ci-cd/swh-charts
     - swh/devel/swh-osporadar-deployment
+    - swh/infra/swh-static-websites
