@@ -532,7 +532,7 @@ kafka:
 cassandra:
   enabled: false
   # cassandra version to be deployed (can be overriden per instance)
-  version: 5.0.6
+  version: 5.0.9
   # Jvm options (can be overridden per instance)
   # jvmOptions:
   #   heapSize: 8G
