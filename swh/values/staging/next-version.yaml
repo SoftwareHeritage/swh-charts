@@ -1580,6 +1580,7 @@ graph:
       graphConfigurationRef: plainGrpcGraphConfiguration
       startService: true
       dataset:
+        reindex: true
         name: 2025-05-07
       extraVolumes:
         # persistent volume (where the full dataset files are stored)
@@ -1639,6 +1640,7 @@ graph:
       port: 50091
       dataset:
         fetch: true
+        reindex: true
         # possible either nothing (implementation-wise, the default a job) or init
         fetchType: init
         downloadMethod: s3
