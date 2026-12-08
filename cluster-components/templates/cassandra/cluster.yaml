@@ -61,9 +61,9 @@ spec:
               {{- toYaml $nodeAffinityLabels | nindent 14 }}
         {{- end }}
     {{ end }}
-    {{- if $externalDatacenters }}
-    externalDatacenters:
-      {{- toYaml $externalDatacenters | nindent 6 }}
-    {{- end }}
+  {{- if $externalDatacenters }}
+  externalDatacenters:
+    {{- toYaml $externalDatacenters | nindent 4 }}
+  {{- end }}
 {{ end }}
 {{ end }}
