@@ -3012,6 +3012,7 @@ graph:
       port: 50091
       graphConfigurationRef: plainGrpcGraphConfiguration
       dataset:
+        reindex: true
         name: 2025-11-07
       startService: true
       prepareMemoryVolume: false
@@ -3071,6 +3072,7 @@ graph:
       port: 50091
       dataset:
         fetch: true
+        reindex: true
         # possible either nothing (implementation-wise, the default a job) or init
         fetchType: init
         downloadMethod: s3
