@@ -975,7 +975,7 @@ cassandra:
         - 10.42.212.194
       datacenters:
         - name: staging
-          replicas: 1
+          replicas: 3
       externalDatacenters:
         - next-version
 
