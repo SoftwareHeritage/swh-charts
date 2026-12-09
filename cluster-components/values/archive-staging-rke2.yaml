@@ -960,6 +960,7 @@ cassandra:
           replicas: 3
     # staging instance
     staging:
+      enabled: false
       # Connect with the cassandra-cluster (one instance above to copy data
       # over to this one)
       clusterName: cassandra-cluster
