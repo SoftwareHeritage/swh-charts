@@ -8,6 +8,7 @@
 {{- $nodeAffinityLabels := $clusterConfig.nodeAffinityLabels | default $.Values.cassandra.nodeAffinityLabels -}}
 {{- $externalDatacenters := $clusterConfig.externalDatacenters | default $.Values.cassandra.externalDatacenters | default dict -}}
 {{- $additionalSeeds := $clusterConfig.additionalSeeds | default $.Values.cassandra.additionalSeeds | default dict -}}
+{{- if (ne false $clusterConfig.enabled) -}}
 ---
 apiVersion: k8ssandra.io/v1alpha1
 kind: K8ssandraCluster
@@ -65,5 +66,6 @@ spec:
   externalDatacenters:
     {{- toYaml $externalDatacenters | nindent 4 }}
   {{- end }}
+{{ end }}
 {{ end }}
 {{ end }}
