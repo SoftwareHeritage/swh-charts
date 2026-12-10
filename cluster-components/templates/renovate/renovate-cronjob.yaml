@@ -1,11 +1,11 @@
 {{- if .Values.renovate.enabled }}
-{{- $appName := print .Values.clusterName "-renovate" }}
 {{- $namespace := .Values.renovate.namespace | default .Release.Namespace }}
 {{- $renovate := .Values.renovate }}
 {{- $renovateCachedir := $renovate.cachedir | default (dict "enabled" false) }}
 {{- $renovateExtends := $renovate.renovateExtends }}
 
 {{- range $deploymentName, $deployment := $renovate.deployments }}
+{{- $appName := printf "%s-renovate-%s" $.Values.clusterName $deploymentName }}
 ---
 apiVersion: batch/v1
 kind: CronJob
@@ -13,8 +13,8 @@ metadata:
   name: {{ $appName }}
   namespace: {{ $namespace }}
   labels:
-    app.kubernetes.io/name: renovate
-    app.kubernetes.io/instance: {{ $appName }}
+    app.kubernetes.io/name: {{ $appName }}
+    app.kubernetes.io/instance: renovate
     app.kubernetes.io/component: {{ $deploymentName }}
 spec:
   # Execution frequency (default: weekly)
@@ -30,7 +30,8 @@ spec:
       template:
         metadata:
           labels:
-            app.kubernetes.io/name: renovate
+            app.kubernetes.io/name: {{ $appName }}
+            app.kubernetes.io/instance: renovate
             app.kubernetes.io/component: {{ $deploymentName }}
         spec:
           restartPolicy: Never
