@@ -1,22 +1,24 @@
-{{ if .Values.renovate.enabled }}
-{{- $appName := print .Values.clusterName "-renovate" -}}
-{{- $autodiscover := .Values.renovate.autodiscover | default false -}}
-{{- $renovateCachedir := .Values.renovate.cachedir | default (dict "enabled" false) -}}
-{{- $repositories := .Values.renovate.repositories | default list -}}
-{{- $namespace := .Values.renovate.namespace -}}
-{{- $renovateExtends := .Values.renovate.renovateExtends -}}
+{{- if .Values.renovate.enabled }}
+{{- $appName := print .Values.clusterName "-renovate" }}
+{{- $namespace := .Values.renovate.namespace | default .Release.Namespace }}
+{{- $renovate := .Values.renovate }}
+{{- $renovateCachedir := $renovate.cachedir | default (dict "enabled" false) }}
+{{- $renovateExtends := $renovate.renovateExtends }}
+
+{{- range $deploymentName, $deployment := $renovate.deployments }}
 ---
 apiVersion: batch/v1
 kind: CronJob
 metadata:
-  name: {{ $appName }}
+  name: {{ printf "%s-%s" $appName $deploymentName }}
   namespace: {{ $namespace }}
   labels:
     app.kubernetes.io/name: renovate
     app.kubernetes.io/instance: {{ $appName }}
+    app.kubernetes.io/component: {{ $deploymentName }}
 spec:
   # Execution frequency (default: weekly)
-  schedule: {{ .Values.renovate.schedule | quote }}
+  schedule: {{ $deployment.schedule | default "@weekly" | quote }}
   # Prevents two simultaneous executions
   concurrencyPolicy: Forbid
   # Jobs history
@@ -29,26 +31,27 @@ spec:
         metadata:
           labels:
             app.kubernetes.io/name: renovate
+            app.kueernetes.io/component: {{ $deploymentName }}
         spec:
           restartPolicy: Never
           containers:
             - name: renovate
-              image: {{ .Values.renovate.image.repository }}:{{ .Values.renovate.image.tag }}
+              image: {{ $renovate.image.repository }}:{{ $renovate.image.tag }}
               imagePullPolicy: IfNotPresent
               # Environment variables
               env:
                 # Logs levels
                 - name: RENOVATE_LOG_LEVEL
-                  value: {{ .Values.renovate.logLevel | quote }}
+                  value: {{ $renovate.logLevel | quote }}
                 # Target platform
                 - name: RENOVATE_PLATFORM
                   value: "gitlab"
                 # GitLab endpoint (URL)
                 - name: RENOVATE_ENDPOINT
-                  value: {{ .Values.renovate.gitlabEndpoint | quote }}
+                  value: {{ $renovate.gitlabEndpoint | quote }}
                 # Repositories auto-discover
                 - name: RENOVATE_AUTODISCOVER
-                  value: {{ $autodiscover | quote }}
+                  value: {{ $renovate.autodiscover | quote }}
                 # Controls Renovate's behavior regarding repository config
                 # files ("optional" will make renovate read the local
                 # renovate.json repository config file
@@ -63,10 +66,10 @@ spec:
                 - name: RENOVATE_EXTENDS
                   value: {{ $renovateExtends }}
                 {{- end }}
-                {{- if $repositories }}
+                {{- if $deployment.repositories }}
                 # Repositories to scan
                 - name: RENOVATE_REPOSITORIES
-                  value: {{ join "," $repositories }}
+                  value: {{ join "," $deployment.repositories | quote }}
                 {{- end }}
                 {{- if $renovateCachedir.enabled }}
                 # Cachedir
@@ -78,7 +81,7 @@ spec:
               envFrom:
                 # Secrets (PAT and licence)
                 - secretRef:
-                    name: {{ .Values.renovate.secretName }}
+                    name: {{ $renovate.secretName }}
               volumeMounts:
               {{- if $renovateCachedir.enabled }}
               - name: cachedir
@@ -90,4 +93,5 @@ spec:
             persistentVolumeClaim:
               claimName: {{ $renovateCachedir.pvcName }}
           {{- end }}
+{{ end }}
 {{ end }}
