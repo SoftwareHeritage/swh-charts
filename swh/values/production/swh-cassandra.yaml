@@ -1422,19 +1422,9 @@ search:
     storageConfigurationRef: remoteStorageConfiguration
     journalConfigurationRef: searchJournalClientConfiguration
     deployments:
-      objects:
-        enabled: true
-        replicas: 4
-        journalClientOverrides:
-          group_id: swh.search.journal_client-v0.11
-          prefix: swh.journal.objects
-          object_types:
-          - origin
-          - origin_visit_status
-          batch_size: 30
       objects-v0-26:
         enabled: true
-        replicas: 48
+        replicas: 4
         requestedCpu: 250m
         requestedMemory: 200Mi
         journalClientOverrides:
