@@ -1430,17 +1430,17 @@ volumes:
           requests:
             storage: 1Gi
 
-renovate:
-  enabled: true
-  # Name of the Kubernetes Secret containing sensitive variables
-  secretName: renovate-cronjob-secret
-  gitlabEndpoint: https://gitlab.softwareheritage.org/api/v4
-  # every 15th minute
-  schedule: "*/15 * * * *"
-  cachedir:
-    enabled: true
-  # Repositories to scan for updates
-  repositories:
-    - swh/infra/ci-cd/swh-charts
-    - swh/devel/swh-osporadar-deployment
-    - swh/infra/swh-static-websites
+#renovate:
+#  enabled: false
+#  # Name of the Kubernetes Secret containing sensitive variables
+#  secretName: renovate-cronjob-secret
+#  gitlabEndpoint: https://gitlab.softwareheritage.org/api/v4
+#  # every 15th minute
+#  schedule: "*/15 * * * *"
+#  cachedir:
+#    enabled: true
+#  # Repositories to scan for updates
+#  repositories:
+#    - swh/infra/ci-cd/swh-charts
+#    - swh/devel/swh-osporadar-deployment
+#    - swh/infra/swh-static-websites
