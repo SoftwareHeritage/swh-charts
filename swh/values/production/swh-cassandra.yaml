@@ -1380,7 +1380,7 @@ search:
       # instance-name (will be suffixed by -rpc)
       search:
         enabled: true
-        replicas: 24
+        replicas: 4
         hosts:
           - search-rpc-ingress-swh-cassandra
           - search.internal.softwareheritage.org
