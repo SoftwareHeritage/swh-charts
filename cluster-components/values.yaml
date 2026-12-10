@@ -730,7 +730,7 @@ renovate:
   enabled: false
   namespace: renovate
   # Frequency
-  schedule: "@weekly"
+  #schedule: "@weekly"
   # (required) The secret referencing accesses to the forges to scan for updates, this
   # secretName: renovate-env
   # This secret ^ requires the following key entries:
