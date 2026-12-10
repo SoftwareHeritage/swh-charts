@@ -248,9 +248,20 @@ renovate:
     enabled: true
   # Where is stored the centralized renovate configuration
   renovateExtends: "local>swh/infra/sysadm-environment:renovate.json"
-  # Repositories to scan for updates
-  repositories:
-    - swh/infra/swh-apps
+
+  # Renovate cronjob instances
+  deployments:
+    docker-apps:
+      # Repositories to scan for updates
+      repositories:
+        - swh/infra/swh-apps
+    helm-apps:
+      schedule: "*/15 * * * *"
+    # Repositories to scan for updates
+      repositories:
+        - swh/infra/ci-cd/swh-charts
+        - swh/devel/swh-osporadar-deployment
+        - swh/infra/swh-static-websites
 
 volumes:
   enabled: true
