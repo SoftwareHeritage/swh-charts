@@ -252,13 +252,12 @@ renovate:
   # Renovate cronjob instances
   deployments:
     docker-apps:
-      schedule: @weekly
       # Repositories to scan for updates
       repositories:
         - swh/infra/swh-apps
     helm-apps:
       schedule: "*/15 * * * *"
-    # Repositories to scan for updates
+      # Repositories to scan for updates
       repositories:
         - swh/infra/ci-cd/swh-charts
         - swh/devel/swh-osporadar-deployment
