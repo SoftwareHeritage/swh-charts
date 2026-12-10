@@ -10,7 +10,7 @@
 apiVersion: batch/v1
 kind: CronJob
 metadata:
-  name: {{ printf "%s-%s" $appName $deploymentName }}
+  name: {{ $appName }}
   namespace: {{ $namespace }}
   labels:
     app.kubernetes.io/name: renovate
@@ -31,7 +31,7 @@ spec:
         metadata:
           labels:
             app.kubernetes.io/name: renovate
-            app.kueernetes.io/component: {{ $deploymentName }}
+            app.kubernetes.io/component: {{ $deploymentName }}
         spec:
           restartPolicy: Never
           containers:
