@@ -287,7 +287,7 @@ data:
 
     URL_PROVENANCE="s3://softwareheritage/derived_datasets/${DATASET_VERSION}/provenance/${REFS}/"
 
-    CMD_GET="aws s3 cp --no-progress --no-sign-request"
+    CMD_GET="aws s3 cp --no-progress"
 
     echo "1. Fetching provenance dataset (parquet files)..."
     ${CMD_GET} --recursive "${URL_PROVENANCE}" "${PROVENANCE_PATH}"
