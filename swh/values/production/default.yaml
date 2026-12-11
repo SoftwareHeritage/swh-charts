@@ -656,6 +656,7 @@ roObjstorageForS3Replayer:
   cls: multiplexer
   readonly: true
   objstorages:
+  - *azure-storage-conf-ro
   - cls: remote
     name: winery
     url: https://winery-read-only.cea.swh.network
@@ -671,7 +672,6 @@ roObjstorageForS3Replayer:
     name: saam
     url: http://objstorage-ro-saam-zfs-rpc-ingress-swh-cassandra
     enable_requests_retry: true
-  - *azure-storage-conf-ro
 
 roObjstorageForS3ReplayerConfiguration:
   configurationRef: roObjstorageForS3Replayer

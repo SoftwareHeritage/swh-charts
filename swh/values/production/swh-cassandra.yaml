@@ -2643,50 +2643,19 @@ objstorageReplayer:
         port: 6379
         db: 1
     s3:
-      enabled: false
+      enabled: true
+      replicas: 32
+      checkDestination: "false"
       destinationObjstorageConfigurationRef: s3RWObjectstorageConfigurationWithSecrets
       sourceObjstorageConfigurationRef: roObjstorageForS3ReplayerConfiguration
-      replicas: null  # handled by keda autoscaling
       fetchConcurrency: 8
       staticConsumerGroup: true
-      restartOnStallSeconds: 300
       journalClientOverrides:
         cls: kafka
         group_id: swh-archive-prod-s3-content-replayer
         auto_offset_reset: earliest
         batch_size: 400
         partition.assignment.strategy: cooperative-sticky
-      autoScaling:
-        minReplicaCount: 24
-        stopWhenNoActivity: false
-        maxReplicaCount: 64
-        advancedKedaConfig:
-          horizontalPodAutoscalerConfig:
-            behavior:
-              scaleDown:
-                # Only scale down every 300 seconds
-                stabilizationWindowSeconds: 300
-                # Remove at most 25% or 4 pods over a 300 second period
-                selectPolicy: Min
-                policies:
-                - periodSeconds: 300
-                  type: Percent
-                  value: 25
-                - periodSeconds: 300
-                  type: Pods
-                  value: 4
-              scaleUp:
-                # Only scale up every 300 seconds
-                stabilizationWindowSeconds: 300
-                # Add at most 25% of total, or 4 pods, over a 300 second period
-                policies:
-                - periodSeconds: 300
-                  type: Percent
-                  value: 25
-                - periodSeconds: 300
-                  type: Pods
-                  value: 4
-                selectPolicy: Min
 
 # Rpc Rust graph configuration (the rpc instance spawns a grpc instance too)
 rpcLocalRustWithGrpcGraphConfiguration:
