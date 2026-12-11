@@ -61,6 +61,8 @@ vaultStaticSecrets:
       enabled: true
     s3-dataset-upload-secret:
       enabled: true
+    s3-download-datasets:
+      enabled: true
     cassandra-swh-secrets:
       enabled: true
     webhooks-secrets:

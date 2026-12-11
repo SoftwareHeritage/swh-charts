@@ -46,6 +46,8 @@ vaultStaticSecrets:
       enabled: true
     s3-dataset-upload-secret:
       enabled: true
+    s3-download-datasets:
+      enabled: true
     swh-vault-azure-secret:
       enabled: true
     swh-deposit-django-secret:

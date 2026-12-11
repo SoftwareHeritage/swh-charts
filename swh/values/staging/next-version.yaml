@@ -1459,13 +1459,13 @@ volumes:
 s3AccessConfiguration:
   secrets:
     AWS_ACCESS_KEY_ID:
-      secretKeyRef: s3-dataset-upload-secret
+      secretKeyRef: s3-download-datasets
       secretKeyName: access-key
     AWS_SECRET_ACCESS_KEY:
-      secretKeyRef: s3-dataset-upload-secret
+      secretKeyRef: s3-download-datasets
       secretKeyName: secret-key
     AWS_REGION:
-      secretKeyRef: s3-dataset-upload-secret
+      secretKeyRef: s3-download-datasets
       secretKeyName: region
 
 vulnsGrpc:
@@ -1680,13 +1680,13 @@ datasetUploadS3Configuration:
   region: ${AWS_REGION}
   secrets:
     AWS_ACCESS_KEY_ID:
-      secretKeyRef: s3-dataset-upload-secret
+      secretKeyRef: s3-download-datasets
       secretKeyName: access-key
     AWS_SECRET_ACCESS_KEY:
-      secretKeyRef: s3-dataset-upload-secret
+      secretKeyRef: s3-download-datasets
       secretKeyName: secret-key
     AWS_REGION:
-      secretKeyRef: s3-dataset-upload-secret
+      secretKeyRef: s3-download-datasets
       secretKeyName: region
 
 datasetsGenerator:
