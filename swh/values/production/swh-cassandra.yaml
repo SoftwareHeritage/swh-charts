@@ -2786,7 +2786,7 @@ volumes:
           - ReadWriteMany
         resources:
           requests:
-            storage: 60Gi
+            storage: 100Gi
     comp-graph-dataset-gen-20251128-persistent-local-pvc:
       enabled: true
       appName: datasets-2025-11-28
