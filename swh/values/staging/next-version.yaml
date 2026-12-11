@@ -1349,7 +1349,7 @@ provenance:
                 - 192.168.101.0/24 # vpn network
     grpc:
       # Crashloops in indexation failures
-      enabled: false
+      enabled: true
       type: grpc
       s3AccessConfigurationRef: s3AccessConfiguration
       dataset:
