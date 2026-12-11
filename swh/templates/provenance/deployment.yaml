@@ -93,6 +93,7 @@ spec:
         {{- end }}
         {{- if $provenanceFetchDataset }}
         {{- include "swh.provenance.fetchDataset" (dict "Values" $.Values
+                                                        "provenanceConfig" $provenanceConfig
                                                         "datasetName" $datasetName
                                                         "datasetFull" $provenanceDatasetFull
                                                         "provenancePath" $provenancePath

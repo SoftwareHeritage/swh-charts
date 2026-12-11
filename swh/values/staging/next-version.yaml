@@ -1351,6 +1351,7 @@ provenance:
       # Crashloops in indexation failures
       enabled: false
       type: grpc
+      s3AccessConfigurationRef: s3AccessConfiguration
       dataset:
         name: 2024-08-23-popular-500-python
         provenance:
