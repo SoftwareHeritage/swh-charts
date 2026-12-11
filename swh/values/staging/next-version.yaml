@@ -1464,7 +1464,7 @@ vulnsGrpc:
     # those. Low priority so disabled for now
     # https://gitlab.softwareheritage.org/swh/infra/sysadm-environment/-/work_items/5973#note_291873
     2024-08-23-popular-4-shell:
-      enabled: true
+      enabled: false
       s3AccessConfigurationRef: s3DownloadDatasetsConfiguration
       dataset:
         fetch: true
