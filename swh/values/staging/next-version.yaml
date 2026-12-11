@@ -1456,6 +1456,18 @@ volumes:
           requests:
             storage: 1Gi
 
+s3AccessConfiguration:
+  secrets:
+    AWS_ACCESS_KEY_ID:
+      secretKeyRef: s3-dataset-upload-secret
+      secretKeyName: access-key
+    AWS_SECRET_ACCESS_KEY:
+      secretKeyRef: s3-dataset-upload-secret
+      secretKeyName: secret-key
+    AWS_REGION:
+      secretKeyRef: s3-dataset-upload-secret
+      secretKeyName: region
+
 vulnsGrpc:
   enabled: true
   deployments:
@@ -1464,6 +1476,7 @@ vulnsGrpc:
     # https://gitlab.softwareheritage.org/swh/infra/sysadm-environment/-/work_items/5973#note_291873
     2024-08-23-popular-4-shell:
       enabled: true
+      s3AccessConfigurationRef: s3AccessConfiguration
       dataset:
         fetch: true
         url: s3://softwareheritage/derived_datasets/2024-08-23-popular-4-shell/vulnerabilities

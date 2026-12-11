@@ -71,11 +71,13 @@ spec:
         {{- $datasetUrl := required "Dataset url must be provided" (dig "dataset" "url" "" $vulnsConfig) -}}
         {{ include "swh.vulnsGrpc.fetchDataset" (dict "Values" $.Values
                                                       "imagePrefixName" "swh_vulns_image"
+                                                      "deploymentConfig" $vulnsConfig
                                                       "imageVersion" $vulnsImageVersion
                                                       "datasetUrl" $datasetUrl
                                                       "datasetPath" $vulnsDatasetPath
                                                       "extraVolumes" $vulnsConfig.extraVolumes) | nindent 8 }}
         {{ include "swh.vulnsGrpc.waitForDataset" (dict "Values" $.Values
+                                                        "deploymentConfig" $vulnsConfig
                                                         "datasetPath" $vulnsDatasetPath
                                                         "extraVolumes" $vulnsConfig.extraVolumes) | nindent 8 }}
         {{ end }}

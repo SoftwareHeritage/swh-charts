@@ -11,16 +11,23 @@
 - name: {{ .containerName | default "fetch-vulns-dataset" }}
   image: {{ get .Values .imagePrefixName }}:{{ $imageVersion }}
   command:
-  - /entrypoints/vulns-fetch-dataset.sh
+  - /entrypoints/wait-for-dataset.sh
+  # - /entrypoints/vulns-fetch-dataset.sh
   env:
-  {{- include "swh.vulnsGrpc.volume.witnessfile" (dict "datasetPath" .datasetPath) | nindent 2 }}
-  {{- include "swh.vulnsGrpc.volume.witnessfile" (dict "witness_file_env_variable_name" "WITNESS_DOWNLOADING_FILE"
-                                                       "filename" ".vulns-is-downloading"
-                                                       "datasetPath" .datasetPath) | nindent 2 }}
-  - name: DATASET_URL
-    value: {{ .datasetUrl }}
-  - name: DATASET_PATH
-    value: {{ .datasetPath }}
+    - name: SERVICE_NAME
+      value: "vulns"
+    - name: PERIOD
+      value: {{ .period | default "3" | quote }}
+    {{- include "swh.vulnsGrpc.volume.witnessfile" (dict "datasetPath" .datasetPath) | nindent 4 }}
+    {{- include "swh.vulnsGrpc.volume.witnessfile" (dict "witness_file_env_variable_name" "WITNESS_DOWNLOADING_FILE"
+                                                         "filename" ".vulns-is-downloading"
+                                                         "datasetPath" .datasetPath) | nindent 4 }}
+    - name: DATASET_URL
+      value: {{ .datasetUrl }}
+    - name: DATASET_PATH
+      value: {{ .datasetPath }}
+    {{ include "swh.secrets.envFromDeploymentConfig" (dict "deploymentConfig" .deploymentConfig
+                                                           "Values" $.Values) | nindent 4 }}
   volumeMounts:
   - name: backend-utils
     mountPath: /entrypoints

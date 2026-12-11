@@ -48,7 +48,7 @@ data:
                     commit2vuln_without_cherrypicks.properties \
                     all.sqlite \
       ; do
-        aws s3 cp ${DATASET_URL}/${filename} ${DATASET_PATH}/${filename} --no-sign-request
+        aws s3 cp ${DATASET_URL}/${filename} ${DATASET_PATH}/${filename}
     done
 
     # We are done so we clean up the download witness file
