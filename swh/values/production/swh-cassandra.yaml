@@ -1562,6 +1562,7 @@ provenance:
       replicas: 1
       requestedMemory: 235Gi
       requestedCpu: 750m
+      s3AccessConfigurationRef: s3DownloadDatasetsConfiguration
       dataset:
         name: 2024-12-06
         provenance:
@@ -2871,6 +2872,7 @@ vulnsGrpc:
   deployments:
      grpc-20260604:
       enabled: true
+      s3AccessConfigurationRef: s3DownloadDatasetsConfiguration
       requestedMemory: 32Gi
       toolbox:
         enabled: false

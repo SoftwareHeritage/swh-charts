@@ -66,6 +66,18 @@ vaultStaticSecrets:
     web-auth-secrets:
       enabled: true
 
+s3DownloadDatasetsConfiguration:
+  secrets:
+    AWS_ACCESS_KEY_ID:
+      secretKeyRef: s3-download-datasets
+      secretKeyName: access-key
+    AWS_SECRET_ACCESS_KEY:
+      secretKeyRef: s3-download-datasets
+      secretKeyName: secret-key
+    AWS_REGION:
+      secretKeyRef: s3-download-datasets
+      secretKeyName: region
+
 giveConfiguration:
   public: ${GIVE_PUBLIC_KEY}
   token: ${GIVE_PRIVATE_TOKEN}

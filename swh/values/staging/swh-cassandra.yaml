@@ -2658,6 +2658,7 @@ provenance:
       replicas: 2
       requestedMemory: 768Mi
       requestedCpu: 100m
+      s3AccessConfigurationRef: s3DownloadDatasetsConfiguration
       dataset:
         name: 2024-08-23-popular-500-python
         provenance:
@@ -2906,6 +2907,7 @@ vulnsGrpc:
   deployments:
     popular:
       enabled: true
+      s3AccessConfigurationRef: s3DownloadDatasetsConfiguration
       dataset:
         fetch: false
         url: s3://softwareheritage/derived_datasets/2024-08-23-popular-4-shell/vulnerabilities
