@@ -24,6 +24,7 @@ internalNetworkRanges:
 
 externalAuthorizedNetworkRanges:
   - 128.93.166.14
+  - 128.93.166.16
   - 131.107.174.0/24
   - 213.135.60.145
   - 213.135.60.146
