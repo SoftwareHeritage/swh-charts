@@ -2670,9 +2670,10 @@ rpcWithRemoteGrpc20260604GraphConfiguration:
   url: graph-grpc-20260604:50091
   grpc_server:
     port: 80
-rpcWithRemoteGrpc20261211GraphConfiguration:
+
+rpcWithRemoteGrpc20261112GraphConfiguration:
   cls: remote
-  url: graph-grpc-20261211:50091
+  url: graph-grpc-20261112:50091
   grpc_server:
     port: 80
 
@@ -2766,9 +2767,9 @@ volumes:
                 operator: In
                 values:
                 - rancher-node-highmem01
-    graph-20261211-persistent-local-pv:
+    graph-20261112-persistent-local-pv:
       enabled: true
-      appName: graph-grpc-20261211
+      appName: graph-grpc-20261112
       spec:
         capacity:
           storage: 10Ti
@@ -2778,7 +2779,7 @@ volumes:
         persistentVolumeReclaimPolicy: Retain
         storageClassName: local-storage
         local:
-          path: /srv/softwareheritage/ssd/graph/2026-12-11/compressed
+          path: /srv/softwareheritage/ssd/graph/2026-11-12/compressed
         nodeAffinity:
           required:
             nodeSelectorTerms:
@@ -2892,21 +2893,21 @@ volumes:
         resources:
           requests:
             storage: 1Gi
-    graph-20261211-persistent-pvc:
+    graph-20261112-persistent-pvc:
       enabled: true
-      appName: graph-grpc-20261211
+      appName: graph-grpc-20261112
       spec:
         resources:
           requests:
             storage: 10Ti
         volumeMode: Filesystem
-        volumeName: graph-20261211-persistent-local-pv
+        volumeName: graph-20261112-persistent-local-pv
         storageClassName: local-storage
         accessModes:
         - ReadWriteOnce
-    graph-20261211-inmemory-pvc:
+    graph-20261112-inmemory-pvc:
       enabled: true
-      appName: graph-grpc-20261211
+      appName: graph-grpc-20261112
       spec:
         storageClassName: local-path
         volumeMode: Filesystem
@@ -3024,7 +3025,7 @@ graph:
             extraWhitelistSourceRange:
               # vpn network
               - 192.168.101.0/24
-    grpc-20261211:
+    grpc-20261112:
       enabled: true
       type: grpc
       port: 50091
@@ -3032,22 +3033,22 @@ graph:
       graphConfigurationRef: plainGrpcGraphConfiguration
       dataset:
         reindex: true
-        name: 2026-12-11
+        name: 2026-11-12
       startService: true
       prepareMemoryVolume: true
       extraVolumes:
-        graph-20261211-persistent:
-          mountPath: /srv/dataset/2026-12-11/compressed
+        graph-20261112-persistent:
+          mountPath: /srv/dataset/2026-11-12/compressed
           volumeDefinition:
             persistentVolumeClaim:
-              claimName: graph-20261211-persistent-pvc
-        graph-20261211-inmemory:
+              claimName: graph-20261112-persistent-pvc
+        graph-20261112-inmemory:
           mountPath: /srv/graph
           volumeDefinition:
             persistentVolumeClaim:
-              claimName: graph-20261211-inmemory-pvc
+              claimName: graph-20261112-inmemory-pvc
       hosts:
-        - graph-grpc-20261211-ingress
+        - graph-grpc-20261112-ingress
       ingress:
         enabled: true
         whitelistSourceRangeRef: internalNetworkRanges
@@ -3062,14 +3063,14 @@ graph:
             extraWhitelistSourceRange:
               # vpn network
               - 192.168.101.0/24
-    rpc-20261211:
+    rpc-20261112:
       enabled: true
       type: rpc
       port: 5009
-      graphConfigurationRef: rpcWithRemoteGrpc20261211GraphConfiguration
+      graphConfigurationRef: rpcWithRemoteGrpc20261112GraphConfiguration
       startService: true
       hosts:
-        - graph-rpc-20261211-ingress
+        - graph-rpc-20261112-ingress
       ingress:
         enabled: true
         whitelistSourceRangeRef: internalNetworkRanges
