@@ -2870,6 +2870,16 @@ volumes:
         resources:
           requests:
             storage: 1Gi
+    vulns-grpc-dataset-20261112-pvc:
+      enabled: true
+      spec:
+        storageClassName: local-persistent
+        volumeMode: Filesystem
+        accessModes:
+        - ReadWriteOnce
+        resources:
+          requests:
+            storage: 1Gi
     graph-20260604-persistent-pvc:
       enabled: true
       appName: graph-grpc-20260604
@@ -2947,6 +2957,43 @@ vulnsGrpc:
               claimName: vulns-grpc-dataset-20260604-pvc
       hosts:
         - vulns.internal.softwareheritage.org
+      ingress:
+        enabled: true
+        extraAnnotations:
+          nginx.ingress.kubernetes.io/proxy-body-size: 4G
+          nginx.ingress.kubernetes.io/proxy-buffering: "on"
+          nginx.ingress.kubernetes.io/client-body-buffer-size: 128K
+        endpoints:
+          default:
+            paths:
+              - path: /
+     grpc-20261112:
+      enabled: true
+      s3AccessConfigurationRef: s3DownloadDatasetsConfiguration
+      requestedMemory: 32Gi
+      toolbox:
+        enabled: false
+      dataset:
+        # Enable back if the dataset version changes and it needs to be installed again
+        fetch: true
+        url: s3://softwareheritage/derived_datasets/2026-11-12/vulnerabilities
+        name: 2026-11-12
+        graphName: 2026-11-12
+      extraVolumes:
+        # Existing pvc mounting point with graph popular dataset data
+        graph-popular-persistent:
+          mountPath: /srv/graph/2026-11-12/compressed
+          volumeDefinition:
+            persistentVolumeClaim:
+              claimName: graph-20261112-persistent-pvc
+        # New persistent volume for the vulns dataset
+        vulns-grpc-dataset-popular:
+          mountPath: /srv/dataset
+          volumeDefinition:
+            persistentVolumeClaim:
+              claimName: vulns-grpc-dataset-20261112-pvc
+      hosts:
+        - vulns-grpc-20261112
       ingress:
         enabled: true
         extraAnnotations:
