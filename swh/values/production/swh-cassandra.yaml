@@ -3032,7 +3032,7 @@ graph:
       requestedMemory: 32Gi
       graphConfigurationRef: plainGrpcGraphConfiguration
       dataset:
-        reindex: true
+        reindex: false
         name: 2026-11-12
       startService: true
       prepareMemoryVolume: true
