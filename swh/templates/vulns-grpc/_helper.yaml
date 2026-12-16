@@ -11,8 +11,7 @@
 - name: {{ .containerName | default "fetch-vulns-dataset" }}
   image: {{ get .Values .imagePrefixName }}:{{ $imageVersion }}
   command:
-  - /entrypoints/wait-for-dataset.sh
-  # - /entrypoints/vulns-fetch-dataset.sh
+  - /entrypoints/vulns-fetch-dataset.sh
   env:
     - name: SERVICE_NAME
       value: "vulns"
