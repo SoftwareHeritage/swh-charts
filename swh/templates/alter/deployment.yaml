@@ -63,6 +63,24 @@ spec:
             mountPath: /etc/swh
           - name: configuration-template
             mountPath: /etc/swh/configuration-template
+      {{- range $extraServiceType, $extraConfig := .Values.alter.extraConfigs }}
+        - name: prepare-configuration-{{ $extraServiceType }}
+          image: {{ $.Values.swh_utils_image }}:{{ $.Values.swh_utils_image_version }}
+          imagePullPolicy: IfNotPresent
+          command:
+          - /bin/bash
+          args:
+          - -c
+          - eval echo "\"$(</etc/swh/configuration-template/config.yml.template)\"" > /etc/swh/config-{{ $extraServiceType }}.yml
+          env: {{ include "swh.secrets.envFromDeploymentConfig"
+                  (dict "deploymentConfig" $extraConfig
+                        "Values" $.Values) | nindent 10 }}
+          volumeMounts:
+          - name: configuration
+            mountPath: /etc/swh
+          - name: configuration-{{ $extraServiceType }}-template
+            mountPath: /etc/swh/configuration-template
+      {{- end }}
       containers:
         - name: {{ $service_name }}
           resources:

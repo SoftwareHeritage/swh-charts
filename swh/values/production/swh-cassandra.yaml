@@ -3121,6 +3121,19 @@ alter:
   removalJournals:
     journal:
       journalWriterConfigurationRef: storageJournalWriterConfiguration
+  extraConfigs:
+    blocking:
+      moduleName: storage.proxies.blocking
+      moduleConfigKey: blocking_admin
+      blockingAdminConfigurationRef: blockingQueryPostgresqlConfiguration
+      # needed for the `swh storage` cli to work...
+      storageConfigurationRef: memoryNoopStorageConfiguration
+    masking:
+      moduleName: storage.proxies.masking
+      moduleConfigKey: masking_admin
+      maskingAdminConfigurationRef: maskingAdminPostgresqlConfiguration
+      # needed for the `swh storage` cli to work...
+      storageConfigurationRef: memoryNoopStorageConfiguration
 
   recoveryBundlesConfiguration:
     # XXX: these come from the swh.alter tests

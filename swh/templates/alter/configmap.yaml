@@ -2,4 +2,28 @@
 {{ include "alter.configmap"
   (dict "serviceType" "alter"
         "Values" $.Values) }}
+
+{{- range $extraServiceType, $extraConfig := .Values.alter.extraConfigs }}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: alter-toolbox-{{ $extraServiceType }}-template
+  namespace: {{ $.Values.namespace }}
+data:
+  config.yml.template: |
+{{- if hasKey $extraConfig "maskingAdminConfigurationRef" }}
+  {{- include "swh.postgresql"
+    (dict "serviceType" "masking_admin"
+          "configurationRef" (get $extraConfig "maskingAdminConfigurationRef")
+          "Values" $.Values) | nindent 4 }}
+{{ end }}
+{{- if hasKey $extraConfig "blockingAdminConfigurationRef" }}
+  {{- include "swh.postgresql"
+    (dict "serviceType" "blocking_admin"
+          "configurationRef" (get $extraConfig "blockingAdminConfigurationRef")
+          "Values" $.Values) | nindent 4 }}
+{{ end }}
+{{- end }}
+
 {{ end }}
