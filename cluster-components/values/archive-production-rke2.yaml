@@ -120,6 +120,8 @@ scrapeExternalMetrics:
       metricsName: jmx-exporter
       serviceMonitorName: cassandra-jmx-exporter
       port: 7070
+      interval: 30s
+      scrapeTimeout: 27s
       ips:
         - 192.168.100.181
         - 192.168.100.182

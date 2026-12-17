@@ -20,7 +20,10 @@ spec:
     any: true
   endpoints:
     - port: {{ $metrics_name }}
-      interval: {{ $deployment_config.interval | default $.Values.scrapeExternalMetrics.interval }}
+      interval: {{ $deployment_config.interval | default $.Values.scrapeExternalMetrics.interval | quote }}
+      {{- if $deployment_config.scrapeTimeout }}
+      scrapeTimeout: {{ $deployment_config.scrapeTimeout | quote }}
+      {{- end }}
       honorLabels: true
       {{- if $deployment_config.relabelings }}
       relabelings:
