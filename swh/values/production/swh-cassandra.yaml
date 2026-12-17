@@ -44,6 +44,13 @@ cassandraStorageConfiguration:
   storageConfigurationRef: cassandraStorage
   objstorageConfigurationRef: roObjstorageConfiguration
 
+alterInventoryPipelineSteps:
+  - cls: retry
+
+alterInventoryStorageConfiguration:
+  pipelineStepsRef: alterInventoryPipelineSteps
+  storageConfigurationRef: cassandraROStorage
+
 scrubberROStorageConfiguration:
   storageConfigurationRef: cassandraROStorage
 
@@ -3097,7 +3104,7 @@ alter:
         persistentVolumeClaim:
           claimName: alter-recovery-bundles-pvc
 
-  inventoryStorageConfigurationRef: remoteROStorageConfiguration
+  inventoryStorageConfigurationRef: alterInventoryStorageConfiguration
   graphConfigurationRef: alterGraphConfiguration
   restorationStorageConfigurationRef: rpcWriterWorkloadStorageCassandraConfiguration
   journalWriterMirrorConfigurationRef: journalWriterMirrorConfiguration
