@@ -280,3 +280,33 @@ prometheus:
   enabled: false
   namespace: monitoring
   version: 88.3.0
+
+hedgedoc:
+  enabled: false
+  namespace: swh
+  replicaCount: 1
+  image:
+    repository: quay.io/hedgedoc/hedgedoc
+    tag: "1.9.0"
+    pullPolicy: IfNotPresent
+  domain: hedgedoc.local
+  protocolUseSSL: "false"
+  database:
+    existingSecret: hedgedoc-db-secret
+  persistence:
+    enabled: true
+    storageClass: ""
+    size: 5Gi
+  ingress:
+    enabled: true
+    className: nginx
+    host: hedgedoc.local
+    annotations: {}
+    tls: []
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
