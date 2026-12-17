@@ -2372,3 +2372,9 @@ vulnsOsv:
     # Every monday at 7am
     cron: "7 0 * * mon"
     concurrencyPolicy: Forbid
+
+# Toolbox for takedown requests
+alter:
+  enabled: false
+  # Extra configuration for extra masking or blocking process
+  extraConfigs: {}
