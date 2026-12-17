@@ -127,6 +127,15 @@ spec:
             items:
             - key: "config.yml.template"
               path: "config.yml.template"
+        {{- range $extraServiceType, $extraConfig := .Values.alter.extraConfigs }}
+        - name: configuration-{{ $extraServiceType }}-template
+          configMap:
+            name: toolbox-{{ $extraServiceType }}-template
+            defaultMode: 0777
+            items:
+            - key: "config.yml.template"
+              path: "config.yml.template"
+        {{ end }}
         - name: config-utils
           configMap:
             name: config-utils
