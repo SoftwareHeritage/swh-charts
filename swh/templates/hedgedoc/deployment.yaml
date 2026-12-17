@@ -1,0 +1,102 @@
+{{- if .Values.hedgedoc.enabled -}}
+{{- $appName := print .Values.clusterName "-hedgedoc" -}}
+{{- $namespace := .Values.hedgedoc.namespace | default .Release.Namespace }}
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ $appName }}
+  namespace: {{ $namespace }}
+  labels:
+    app: {{ $appName }}
+
+spec:
+  replicas: {{ .Values.hedgedoc.replicaCount }}
+
+  selector:
+    matchLabels:
+      app: {{ $appName }}
+
+  template:
+    metadata:
+      labels:
+        app: {{ $appName }}
+
+    spec:
+      containers:
+        - name: hedgedoc
+          image: "{{ .Values.hedgedoc.image.repository }}:{{ .Values.hedgedoc.image.tag | default .Chart.AppVersion }}"
+          imagePullPolicy: {{ .Values.hedgedoc.image.pullPolicy }}
+
+          ports:
+            - name: http
+              containerPort: 3000
+              protocol: TCP
+
+          env:
+            - name: CMD_PORT
+              value: "3000"
+
+            - name: CMD_DOMAIN
+              value: {{ .Values.hedgedoc.domain | quote }}
+
+            - name: CMD_PROTOCOL_USESSL
+              value: {{ .Values.hedgedoc.protocolUseSSL | quote }}
+
+            - name: CMD_DB_USER
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.hedgedoc.database.existingSecret }}
+                  key: DB_USER
+            
+            - name: CMD_DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.hedgedoc.database.existingSecret }}
+                  key: DB_PASSWORD
+            
+            - name: CMD_DB_HOST
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.hedgedoc.database.existingSecret }}
+                  key: DB_HOST
+            
+            - name: CMD_DB_PORT
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.hedgedoc.database.existingSecret }}
+                  key: DB_PORT
+            
+            - name: CMD_DB_DATABASE
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.hedgedoc.database.existingSecret }}
+                  key: DB_NAME
+
+          volumeMounts:
+            - name: uploads
+              mountPath: /hedgedoc/public/uploads
+
+          readinessProbe:
+            httpGet:
+              path: /status
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 10
+
+          livenessProbe:
+            httpGet:
+              path: /status
+              port: http
+            initialDelaySeconds: 30
+            periodSeconds: 20
+
+          resources:
+            {{- toYaml .Values.hedgedoc.resources | nindent 12 }}
+
+      volumes:
+        - name: uploads
+          persistentVolumeClaim:
+            claimName: {{ $appName }}
+
+{{- end }}

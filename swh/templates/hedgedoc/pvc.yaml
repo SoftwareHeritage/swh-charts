@@ -1,0 +1,25 @@
+{{- if and .Values.hedgedoc.enabled .Values.hedgedoc.persistence.enabled -}}
+{{- $appName := print .Values.clusterName "-hedgedoc" -}}
+{{- $namespace := .Values.hedgedoc.namespace | default .Release.Namespace }}
+
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ $appName }}
+  namespace: {{ $namespace }}
+  labels:
+    app: {{ $appName }}
+
+spec:
+  accessModes:
+    - ReadWriteOnce
+
+  {{- with .Values.hedgedoc.persistence.storageClass }}
+  storageClassName: {{ . | quote }}
+  {{- end }}
+
+  resources:
+    requests:
+      storage: {{ .Values.hedgedoc.persistence.size }}
+
+{{- end }}

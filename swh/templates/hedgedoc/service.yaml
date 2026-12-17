@@ -1,0 +1,25 @@
+{{- if .Values.hedgedoc.enabled -}}
+{{- $appName := print .Values.clusterName "-hedgedoc" -}}
+{{- $namespace := .Values.hedgedoc.namespace | default .Release.Namespace }}
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ $appName }}
+  namespace: {{ $namespace }}
+  labels:
+    app: {{ $appName }}
+
+spec:
+  type: ClusterIP
+
+  selector:
+    app: {{ $appName }}
+
+  ports:
+    - name: http
+      port: 3000
+      targetPort: http
+      protocol: TCP
+
+{{- end }}

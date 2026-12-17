@@ -1,0 +1,39 @@
+{{- if and .Values.hedgedoc.enabled .Values.hedgedoc.ingress.enabled -}}
+{{- $appName := print .Values.clusterName "-hedgedoc" -}}
+{{- $namespace := .Values.hedgedoc.namespace | default .Release.Namespace }}
+
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: {{ $appName }}
+  namespace: {{ $namespace }}
+  labels:
+    app: {{ $appName }}
+  {{- with .Values.hedgedoc.ingress.annotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+
+spec:
+  {{- with .Values.hedgedoc.ingress.className }}
+  ingressClassName: {{ . }}
+  {{- end }}
+
+  rules:
+    - host: {{ .Values.hedgedoc.ingress.host | quote }}
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: {{ $appName }}
+                port:
+                  number: 3000
+
+  {{- with .Values.hedgedoc.ingress.tls }}
+  tls:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+
+{{- end }}
