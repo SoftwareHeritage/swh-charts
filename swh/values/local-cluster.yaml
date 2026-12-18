@@ -1808,7 +1808,7 @@ graph:
     # swh.graph). This uses 2 volumes; 1 memory (*.graph copied & symlinks) with 1
     # persistent volume (with all dataset files)
     grpc-example:
-      enabled: true
+      enabled: false
       type: grpc
       port: 50091
       graphName: example
@@ -1877,7 +1877,7 @@ graph:
               - path: /
     # Instance to run the graph with the dataset popular-4-shell (persistent & memory volumes)
     grpc-popular-20240823:
-      enabled: true
+      enabled: false
       type: grpc
       port: 50091
       dataset:
