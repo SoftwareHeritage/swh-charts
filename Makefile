@@ -73,7 +73,7 @@ local-cluster-unpause:
 	bin/local-cluster.sh unpause $(LOCAL_CLUSTER_CONTEXT) $(LOCAL_CLUSTER_ENVIRONMENT)
 
 local-cluster-delete:
-	bin/local-cluster.sh delete $(LOCAL_CLUSTER_CONTEXT)
+	bin/local-cluster.sh delete $(LOCAL_CLUSTER_CONTEXT) $(LOCAL_CLUSTER_ENVIRONMENT)
 
 swh-test:
 	docker run -ti --user $(UID) --rm -v $(PWD):/apps \

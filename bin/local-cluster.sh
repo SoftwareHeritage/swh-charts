@@ -46,7 +46,7 @@ case "$ACTION" in
         bin/local-cluster-cleanup-deps.sh $CLUSTER_CONTEXT
         ;;
     delete)
-        bin/local-cluster-delete.sh $CLUSTER_CONTEXT
+        bin/local-cluster-delete.sh $CLUSTER_CONTEXT $KUBE_LOCAL_ENVIRONMENT
         ;;
     pause)
         bin/local-cluster-pause.sh $CLUSTER_CONTEXT $KUBE_LOCAL_ENVIRONMENT

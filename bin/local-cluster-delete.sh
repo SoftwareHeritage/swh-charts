@@ -3,6 +3,7 @@
 # This script deletes the kind cluster
 
 CLUSTER_CONTEXT=${1-local-cluster}
+KUBE_LOCAL_ENVIRONMENT=${2-kind}
 
 source ./bin/_helper-functions.sh
 
@@ -13,4 +14,12 @@ _init_setup_and_checks
 # may happen to provide it fully, so we must drop it.
 CLUSTER_CONTEXT=$(_get_cluster_context $CLUSTER_CONTEXT)
 
-kind delete cluster --name $CLUSTER_CONTEXT
+set -x
+case "$KUBE_LOCAL_ENVIRONMENT" in
+    minikube)
+        minikube delete
+        ;;
+    kind)
+        kind delete cluster --name $CLUSTER_CONTEXT
+        ;;
+esac
