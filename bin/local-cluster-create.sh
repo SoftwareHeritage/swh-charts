@@ -17,7 +17,7 @@ _init_setup_and_checks
 case "$KUBE_LOCAL_ENVIRONMENT" in
     minikube)
         export MINIKUBE_IN_STYLE=false
-        which minikube && minikube start --memory 12288 --cpus 8 || \
+        which minikube && minikube start || \
                 ( echo "Requires the minikube cli!" && exit 1 )
         # Let's create the minikube file
         kubectl config use-context minikube
