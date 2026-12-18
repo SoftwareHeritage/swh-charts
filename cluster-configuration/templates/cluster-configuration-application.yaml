@@ -1,3 +1,4 @@
+{{- if .Values.configurationApplication.enabled -}}
 # Declare the argocd application to apply raw yamls on the cluster
 # Yamls are stored on the k8s-cluster-config repository in the `clusterName` directory
 apiVersion: argoproj.io/v1alpha1
@@ -22,3 +23,4 @@ spec:
       allowEmpty: false
     syncOptions:
       - ApplyOutOfSyncOnly=true
+{{- end }}

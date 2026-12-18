@@ -174,3 +174,6 @@ osporadar:
     development:
       # For devfixtures to be installed
       enabled: true
+
+configurationApplication:
+  enabled: false

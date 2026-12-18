@@ -280,3 +280,6 @@ prometheus:
   enabled: false
   namespace: monitoring
   version: 88.3.0
+
+configurationApplication:
+  enabled: true
