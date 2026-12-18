@@ -255,6 +255,11 @@ renovate:
       # Repositories to scan for updates
       repositories:
         - swh/infra/swh-apps
+    keycloak:
+      # run every 4 hours monday to friday
+      schedule: "23 8-16/4 * * 1-5"
+      repositories:
+        - swh/infra/websites/swh-keycloak-theme
     helm-apps:
       schedule: "*/15 * * * *"
       # Repositories to scan for updates
