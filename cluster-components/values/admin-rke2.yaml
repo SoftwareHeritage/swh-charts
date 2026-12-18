@@ -258,6 +258,7 @@ renovate:
     keycloak:
       # run every 4 hours monday to friday
       schedule: "23 8-16/4 * * 1-5"
+      renovateExtends: null
       repositories:
         - swh/infra/websites/swh-keycloak-theme
     helm-apps:

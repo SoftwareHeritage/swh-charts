@@ -2,9 +2,9 @@
 {{- $namespace := .Values.renovate.namespace | default .Release.Namespace }}
 {{- $renovate := .Values.renovate }}
 {{- $renovateCachedir := $renovate.cachedir | default (dict "enabled" false) }}
-{{- $renovateExtends := $renovate.renovateExtends }}
 
 {{- range $deploymentName, $deployment := $renovate.deployments }}
+{{- $renovateExtends := hasKey $deployment "renovateExtends" | ternary $deployment.renovateExtends $renovate.renovateExtends -}}
 {{- $appName := printf "%s-renovate-%s" $.Values.clusterName $deploymentName }}
 ---
 apiVersion: batch/v1
