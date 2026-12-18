@@ -1399,8 +1399,6 @@ objstorage:
     read-write:
       enabled: true
       replicas: 1
-      nodeSelector:
-        kubernetes.io/hostname: local-cluster-worker
       extraVolumes:
         pathslicing-rw:
           mountPath: /srv/swh/objects
@@ -1414,8 +1412,6 @@ objstorage:
     read-only:
       enabled: true
       replicas: 1
-      nodeSelector:
-        kubernetes.io/hostname: local-cluster-worker
       extraVolumes:
         pathslicing-ro:
           mountPath: /srv/swh/objects
@@ -1813,8 +1809,6 @@ graph:
     # persistent volume (with all dataset files)
     grpc-example:
       enabled: true
-      nodeSelector:
-        kubernetes.io/hostname: local-cluster-worker2
       type: grpc
       port: 50091
       graphName: example
@@ -1864,8 +1858,6 @@ graph:
     # basic rpc graph which will hit the grpc-example grpc pod
     rpc-full-example:
       enabled: false
-      nodeSelector:
-        kubernetes.io/hostname: local-cluster-worker
       type: rpc
       port: 5009
       graphName: example
@@ -1886,8 +1878,6 @@ graph:
     # Instance to run the graph with the dataset popular-4-shell (persistent & memory volumes)
     grpc-popular-20240823:
       enabled: true
-      nodeSelector:
-        kubernetes.io/hostname: local-cluster-worker
       type: grpc
       port: 50091
       dataset:
@@ -1925,8 +1915,6 @@ graph:
     # basic rpc graph which will hit the grpc-example grpc pod
     rpc-popular-20240823:
       enabled: false
-      nodeSelector:
-        kubernetes.io/hostname: local-cluster-worker
       type: rpc
       port: 5009
       graphConfigurationRef: graphRpcWithRemoteGrpcGraphPopularConfiguration
