@@ -18,7 +18,10 @@ case "$KUBE_LOCAL_ENVIRONMENT" in
     minikube)
         export MINIKUBE_IN_STYLE=false
         which minikube && minikube start --nodes 3 --memory 12288 --cpus 8 || \
-            echo "Requires the minikube cli!" && exit 1
+                echo "Requires the minikube cli!" && exit 1
+        # Let's create the minikube file
+        kubectl config use-context minikube
+        kubectl config view --minify --flatten -o yaml > $KUBECONFIG_PATH
         ;;
     kind)
         CLUSTER_CONTEXT=$(_get_cluster_context "${CLUSTER_CONTEXT}")
@@ -55,7 +58,7 @@ EOF
         [ -f $CLUSTER_TEMP_CONFIG_FILE ] && cat $CLUSTER_TEMP_CONFIG_FILE
 
         # Create the cluster
-        kind create cluster --kubeconfig ~/.kube/config.d/$CLUSTER_CONTEXT.yaml \
+        kind create cluster --kubeconfig $KUBECONFIG_PATH \
              --config $CLUSTER_TEMP_CONFIG_FILE \
              --name $CLUSTER_CONTEXT
         # Note: Annoyingly, kind will systematically create the cluster context as
