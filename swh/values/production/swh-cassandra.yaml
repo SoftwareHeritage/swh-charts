@@ -50,6 +50,7 @@ alterInventoryPipelineSteps:
 alterInventoryStorageConfiguration:
   pipelineStepsRef: alterInventoryPipelineSteps
   storageConfigurationRef: cassandraROStorage
+  objstorageConfigurationRef: roObjstorageHighParallelismConfiguration
 
 scrubberROStorageConfiguration:
   storageConfigurationRef: cassandraROStorage
