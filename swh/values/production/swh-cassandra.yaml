@@ -1853,7 +1853,7 @@ listers:
       - swh.lister.github.tasks.FullGitHubRelister
       - swh.lister.github.tasks.RangeGitHubLister
       autoScaling:
-        maxReplicaCount: 12
+        maxReplicaCount: 6
     github-incremental:
       queues:
       - swh.lister.github.tasks.IncrementalGitHubLister
